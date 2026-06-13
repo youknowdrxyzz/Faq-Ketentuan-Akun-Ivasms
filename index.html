@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>FAQ & Operational System Ivasms</title>
+    <!-- Google Fonts premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            color: #f0f3fa;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            position: relative;
+            background: #03050f;
+        }
+
+        /* ========== BACKGROUND BERGERAK DINAMIS ========== */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .rotating-gradient {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background: conic-gradient(from 0deg, #3a86ff, #8338ec, #ff006e, #3a86ff);
+            animation: rotateGradient 20s linear infinite;
+            filter: blur(70px);
+            opacity: 0.3;
+        }
+
+        @keyframes rotateGradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(transparent 0px, transparent 30px, rgba(58, 134, 255, 0.05) 30px, rgba(131, 56, 236, 0.08) 60px);
+            animation: waveMove 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes waveMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 60px; }
+        }
+
+        .moving-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-20vh) translateX(40px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .light-ray {
+            position: absolute;
+            width: 200%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(58, 134, 255, 0.6), rgba(131, 56, 236, 0.6), transparent);
+            filter: blur(3px);
+            animation: rayMove 12s linear infinite;
+        }
+
+        @keyframes rayMove {
+            0% { transform: translateX(-100%) translateY(20vh); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateX(50%) translateY(80vh); opacity: 0; }
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(58, 134, 255, 0.1);
+            border: 1px solid rgba(58, 134, 255, 0.3);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            filter: blur(5px);
+            animation: morphShape 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes morphShape {
+            0% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            100% {
+                border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;
+                transform: translate(30px, -30px) rotate(10deg) scale(1.1);
+            }
+        }
+
+        .stars-static {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkleStar 3s infinite alternate;
+        }
+
+        @keyframes twinkleStar {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 0.8; transform: scale(1); }
+        }
+
+        /* LOADING SCREEN */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #03050f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.6s ease;
+        }
+
+        .loading-logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(58, 134, 255, 0.3);
+            animation: floatLogo 1.8s infinite ease-in-out;
+            background: #1e2a4a;
+        }
+
+        @keyframes floatLogo {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(58, 134, 255, 0.2);
+            border-top: 3px solid #3a86ff;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin-top: 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            background: linear-gradient(120deg, #a0c4ff, #c77dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            background: rgba(58, 134, 255, 0.2);
+            backdrop-filter: blur(12px);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 0.5px solid rgba(58, 134, 255, 0.5);
+            color: #b9d0ff;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #bfa6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .subhead {
+            font-size: 14px;
+            color: #a0abcf;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        /* FAQ ACCORDION */
+        .faq-section {
+            margin-bottom: 32px;
+        }
+
+        .faq-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .faq-title span {
+            background: #3a86ff;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .accordion-item {
+            background: rgba(12, 15, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            margin-bottom: 14px;
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .accordion-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 22px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            background: rgba(20, 25, 48, 0.5);
+            transition: background 0.2s;
+        }
+
+        .accordion-question:hover {
+            background: rgba(58, 134, 255, 0.15);
+        }
+
+        .question-text {
+            flex: 1;
+            color: #eef3ff;
+            letter-spacing: -0.2px;
+            font-weight: 650;
+        }
+
+        .icon {
+            font-size: 24px;
+            font-weight: 400;
+            color: #7b8cce;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+            padding: 0 22px;
+            border-top: 0px solid rgba(255,255,255,0.05);
+        }
+
+        .accordion-item.active .accordion-answer {
+            max-height: 520px;
+            padding: 0 22px 18px 22px;
+            border-top-width: 1px;
+        }
+
+        .answer-text {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #d2dcff;
+            font-weight: 500;
+        }
+
+        .answer-highlight {
+            background: rgba(58, 134, 255, 0.2);
+            border-radius: 18px;
+            padding: 10px 16px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            border-left: 3px solid #3a86ff;
+            font-weight: 550;
+            backdrop-filter: blur(2px);
+        }
+
+        .terms-list {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+        .terms-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* BUTTON GROUP */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .tg-button {
+            background: rgba(25, 30, 55, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 12px 22px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #f0f3fa;
+            border: 0.6px solid rgba(58, 134, 255, 0.5);
+            transition: all 0.2s;
+            letter-spacing: 0.2px;
+        }
+
+        .tg-button.primary {
+            background: linear-gradient(95deg, #2c6eff, #7a42e0);
+            border: none;
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+        }
+
+        .tg-button.primary:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #3f7aff, #8c56ff);
+        }
+
+        .tg-button:hover {
+            background: rgba(58, 134, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .button-icon {
+            font-size: 18px;
+        }
+
+        hr {
+            margin: 24px 0 16px;
+            border: 0.5px solid rgba(255,255,255,0.08);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #6c7aa8;
+            margin-top: 28px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 20px 16px 40px;
+            }
+            .accordion-question {
+                padding: 14px 18px;
+            }
+            .question-text {
+                font-size: 0.9rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BACKGROUND BERGERAK DINAMIS -->
+<div class="animated-bg">
+    <div class="rotating-gradient"></div>
+    <div class="wave-bg"></div>
+    <div class="moving-particles" id="particlesContainer"></div>
+    <div class="light-ray" style="top: 20%; animation-duration: 14s;"></div>
+    <div class="light-ray" style="top: 60%; animation-duration: 18s; animation-delay: -5s;"></div>
+    <div class="light-ray" style="top: 85%; animation-duration: 11s; animation-delay: -2s;"></div>
+    <div class="floating-shape" style="width: 250px; height: 250px; top: -50px; left: -80px;"></div>
+    <div class="floating-shape" style="width: 180px; height: 180px; bottom: 20px; right: -30px; animation-duration: 18s;"></div>
+    <div class="floating-shape" style="width: 300px; height: 300px; top: 40%; left: 70%; animation-duration: 25s; opacity: 0.4;"></div>
+    <div class="stars-static" id="starsContainer"></div>
+</div>
+
+<div class="loading-screen" id="loadingScreen">
+    <img class="loading-logo-img" id="loadingLogoImg" src="https://picsum.photos/id/104/80/80" alt="Loading Logo">
+    <div class="spinner"></div>
+    <div class="loading-text">Memuat Informasi Akun Ivasms</div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="header">
+        <div class="badge">✦ Official Mini App ✦</div>
+        <h1>Akun Ivasms</h1>
+        <div class="subhead">Layanan Akun Ivasms Premium • Aman & Terpercaya</div>
+    </div>
+
+    <div class="faq-section">
+        <div class="faq-title">
+            <span>❔</span> Pertanyaan Umum (FAQ)
+        </div>
+
+        <!-- 1. Apa itu akun Ivasms? -->
+        <div class="accordion-item" id="faq1">
+            <div class="accordion-question">
+                <div class="question-text">📌 Apa itu akun Ivasms?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    Ivasms adalah platform atau penyedia layanan <strong>Virtual Number (Nomor HP Virtual)</strong> dan penyewaan akun siap pakai (ready-to-use) yang umumnya digunakan untuk kebutuhan aktivasi, registrasi, atau verifikasi massal di berbagai aplikasi digital.
+                </div>
+                <div class="answer-highlight">
+                    📱 Solusi praktis untuk menerima SMS OTP, registrasi akun, dan verifikasi tanpa menggunakan nomor pribadi.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Apakah akun yang dibeli aman? -->
+        <div class="accordion-item" id="faq2">
+            <div class="accordion-question">
+                <div class="question-text">🔒 Apakah akun yang dibeli aman?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    Ya, akun yang disediakan Ivasms 100% aman. Seluruh data internal dan distribusi database dipantau serta dijaga sangat ketat langsung oleh Owner. Sistem enkripsi data kami memastikan tidak ada kebocoran pihak ketiga sebelum akun jatuh ke tangan Anda.
+                </div>
+                <div class="answer-highlight">
+                    ✅ Proteksi berlapis & audit keamanan rutin oleh tim inti Ivasms.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Apakah wajib menggantikan Password? (TEXT BARU SESUAI PERMINTAAN) -->
+        <div class="accordion-item" id="faq3">
+            <div class="accordion-question">
+                <div class="question-text">🔑 Apakah wajib menggantikan Password Akun?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    <strong>Ini adalah protokol keamanan wajib.</strong> Begitu detail login akun sukses diteruskan oleh bot ke ruang obrolan Anda:<br><br>
+                    Anda <strong>DIWAJIBKAN</strong> untuk langsung mengakses parameter setelan profil dan mengubah password bawaan menjadi password personal Anda!<br><br>
+                    Hal ini memotong akses sisa sistem agar akun tidak dibaca ulang atau di-kebh oleh log owner penyedia pasokan awal. Kelalaian dalam mengubah sandi berada di luar kendali proteksi kami.
+                </div>
+                <div class="answer-highlight">
+                    ⚠️ Ganti password segera setelah menerima detail login — ini tanggung jawab penuh pengguna.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Apakah Ada Group Claim Garansi? -->
+        <div class="accordion-item" id="faq4">
+            <div class="accordion-question">
+                <div class="question-text">🎯 Apakah Ada Group Claim Garansi?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    Ya! Tersedia Group khusus untuk klaim garansi dan bantuan teknis. Kamu bisa melaporkan kendala, klaim garansi akun, atau konsultasi langsung dengan tim support. Group tersebut juga menyediakan info update terbaru seputar Ivasms.
+                </div>
+                <div class="answer-highlight">
+                    💬 Hubungi Owner atau akses Channel Information untuk link group garansi resmi.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Bagaimana Jika Akun Bermasalah? -->
+        <div class="accordion-item" id="faq5">
+            <div class="accordion-question">
+                <div class="question-text">⚠️ Bagaimana Jika Akun Bermasalah?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    Apabila akun mengalami malfungsi struktural, kegagalan otentikasi dari sistem, atau rusak sejak serah terima awal, Anda akan langsung dialokasikan masuk ke dalam group claims garansi khusus untuk pemrosesan penggantian unit baru.
+                </div>
+                <div class="answer-highlight">
+                    🔄 Garansi penggantian penuh tanpa biaya tambahan — claim hanya melalui group resmi.
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Bagaimana cara ordernya? -->
+        <div class="accordion-item" id="faq6">
+            <div class="accordion-question">
+                <div class="question-text">🛒 Bagaimana cara ordernya?</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    Proses order sangat mudah dan cepat. Kamu hanya perlu mengklik tombol <strong>“Bot Order”</strong> di bawah halaman ini. Bot akan memandu kamu dari pemilihan paket akun (virtual number atau akun ready) hingga pembayaran. Dapatkan layanan Ivasms dalam hitungan menit!
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. PERSYARATAN DAN KETENTUAN -->
+        <div class="accordion-item" id="faq7">
+            <div class="accordion-question">
+                <div class="question-text">📜 Persyaratan & Ketentuan Akun Ivasms</div>
+                <div class="icon">⌵</div>
+            </div>
+            <div class="accordion-answer">
+                <div class="answer-text">
+                    <ul class="terms-list" style="list-style-type: disc; margin-left: 0; padding-left: 1.2rem;">
+                        <li><strong>Akun Ivasms hanya untuk penggunaan pribadi yang sah. Dilarang menggunakan untuk aktivitas ilegal, spam, atau pelanggaran hukum yang berlaku di website dan peraturan perundang-undangan.</strong></li>
+                        <li><strong>Akun tidak memiliki garansi jika digunakan secara ilegal atau melanggar ketentuan yang berlaku di website.</strong> Garansi hanya berlaku untuk kerusakan teknis murni dari sisi platform (bukan kesalahan pengguna) dan dilaporkan maksimal 1x24 jam setelah pembelian.</li>
+                        <li>Akun bersifat permanen — tidak ada masa berlaku, tidak perlu perpanjangan. Sekali beli, selamanya bisa digunakan.</li>
+                        <li>Setiap pembelian bersifat final. Tidak ada pengembalian dana kecuali dalam kondisi tertentu yang ditentukan oleh kebijakan Owner.</li>
+                        <li>Dilarang keras membagikan kredensial akun kepada pihak lain. Kerugian akibat kelalaian pengguna (lupa password, dibagikan, dll) tidak ditanggung.</li>
+                        <li>Dengan melakukan pembelian, Anda menyatakan telah membaca dan menyetujui seluruh syarat & ketentuan yang berlaku.</li>
+                    </ul>
+                </div>
+                <div class="answer-highlight">
+                    ⚖️ Kebijakan dapat berubah sewaktu-waktu. Informasi terbaru akan diumumkan di Channel Info.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="action-buttons">
+        <a href="https://t.me/Drxyzzxx" target="_blank" rel="noopener noreferrer" class="tg-button">
+            <span class="button-icon">👤</span> Owner
+        </a>
+        <a href="https://t.me/Drxyzzxx99" target="_blank" rel="noopener noreferrer" class="tg-button">
+            <span class="button-icon">📢</span> Channel Info
+        </a>
+        <a href="https://t.me/DrxyzzxxOrder_bot" target="_blank" rel="noopener noreferrer" class="tg-button primary">
+            <span class="button-icon">🤖</span> Bot Order
+        </a>
+    </div>
+
+    <footer>
+        © 2026 Ivasms — Beli Akun Siap Pakai <br>
+        Dengan menggunakan layanan ini, Anda menyetujui semua persyaratan dan ketentuan yang berlaku.
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ========== PARTIKEL BERGERAK ==========
+        function createMovingParticles() {
+            const container = document.getElementById('particlesContainer');
+            if (!container) return;
+            const particleCount = 60;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 6 + 4 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.background = `rgba(${100 + Math.random() * 155}, ${100 + Math.random() * 155}, 255, ${Math.random() * 0.5 + 0.2})`;
+                container.appendChild(particle);
+            }
+        }
+        createMovingParticles();
+
+        // ========== BINTANG ==========
+        function generateStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            if (!starsContainer) return;
+            const starCount = 120;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = Math.random() * 4 + 2 + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        generateStars();
+
+        // ========== GANTI LINK JPG LOGO ==========
+        const customLogoUrl = "https://files.catbox.moe/qcxpwq.png"; // Ganti dengan link JPG Anda
+        
+        const logoImg = document.getElementById('loadingLogoImg');
+        if (logoImg && customLogoUrl) {
+            logoImg.src = customLogoUrl;
+            logoImg.onerror = function() {
+                this.style.display = 'none';
+                console.warn("Gambar JPG gagal dimuat, periksa link.");
+            };
+        }
+        
+        // ========== LOADING 5 DETIK ==========
+        const loading = document.getElementById('loadingScreen');
+        const content = document.getElementById('mainContent');
+        
+        const startTime = Date.now();
+        const minLoadTime = 5000;
+        
+        function finishLoading() {
+            if (loading && !loading.classList.contains('hide')) {
+                loading.classList.add('hide');
+                setTimeout(() => {
+                    if (loading) loading.style.display = 'none';
+                }, 600);
+            }
+            if (content) {
+                content.classList.add('visible');
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            const elapsed = Date.now() - startTime;
+            const remaining = Math.max(0, minLoadTime - elapsed);
+            setTimeout(finishLoading, remaining);
+        });
+        
+        if (document.readyState === 'complete') {
+            const elapsed = Date.now() - startTime;
+            const remaining = Math.max(0, minLoadTime - elapsed);
+            setTimeout(finishLoading, remaining);
+        }
+        
+        // ========== ACCORDION SMOOTH ==========
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        function closeAllItems(exceptItem = null) {
+            accordionItems.forEach(item => {
+                if (exceptItem && item === exceptItem) return;
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                }
+            });
+        }
+        
+        function adjustAnswerHeight(item) {
+            const answerDiv = item.querySelector('.accordion-answer');
+            if (!answerDiv) return;
+            if (item.classList.contains('active')) {
+                const scrollHeight = answerDiv.scrollHeight;
+                answerDiv.style.maxHeight = scrollHeight + 40 + 'px';
+            } else {
+                answerDiv.style.maxHeight = null;
+            }
+        }
+        
+        accordionItems.forEach(item => {
+            const questionDiv = item.querySelector('.accordion-question');
+            questionDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = item.classList.contains('active');
+                
+                if (!isActive) {
+                    closeAllItems(item);
+                    item.classList.add('active');
+                    setTimeout(() => adjustAnswerHeight(item), 10);
+                } else {
+                    item.classList.remove('active');
+                    const ans = item.querySelector('.accordion-answer');
+                    if (ans) ans.style.maxHeight = null;
+                }
+            });
+            
+            const ans = item.querySelector('.accordion-answer');
+            if (ans) ans.style.maxHeight = null;
+        });
+        
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                adjustAnswerHeight(activeItem);
+            });
+        });
+        
+        setTimeout(() => {
+            document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                adjustAnswerHeight(activeItem);
+            });
+        }, 200);
+        
+        // Semua link Telegram open in new tab
+        const allLinks = document.querySelectorAll('a[href^="https://t.me/"]');
+        allLinks.forEach(link => {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+    })();
+</script>
+</body>
+</html>
